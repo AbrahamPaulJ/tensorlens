@@ -21,6 +21,12 @@
   (built by CI on every release). Native C++, so it also runs in **IDA Free**, where every figure above was
   measured. 56 core tests.
 
+![From the model graph to the kernel's code, in IDA Free](docs/img/graph-jump.gif)
+
+*In IDA Free on the Lespas library: open the model read from the APK, hover the custom op for its tensors and
+kernel, double-click to land in its code. Real time, nothing staged.*
+**[Watch the demo video](https://github.com/AbrahamPaulJ/tensorlens/releases/download/v0.1.2/tensorlens-demo.mp4)** (MP4, 110 s; the IDA part is one continuous recording, narrated by a synthetic voice).
+
 On-device machine learning is now in ordinary apps: face and object detection, keyboards, voice,
 document scanners. A reverse engineer who opens one of these libraries meets two things IDA knows
 nothing about:
