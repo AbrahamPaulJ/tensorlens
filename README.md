@@ -42,18 +42,25 @@ TensorLens handles both, and connects them.
 | **Report** | HTML and JSON: models, load sites, kernels with evidence, delegates (NNAPI, GPU, XNNPACK, Hexagon), custom ops. |
 | **Command-line scanner** | `tensorlens-scan` finds models in files, APKs, AARs and wheels, without IDA. |
 
-**The model graph**, from the object detector in the Lespas photo app's APK, opened over the app's stripped
-`libtensorflowlite_jni.so`. Every operator shows its output tensor and links to the kernel that runs it; the
-custom op (native code outside the stock runtime) is red.
+**Before and after**, the same address in the Lespas photo app's stripped `libtensorflowlite_jni.so`: stock IDA
+shows an anonymous `sub_3805B0`; one keystroke later it is the `CONV_2D` kernel's `Eval`, named, typed, and
+with the evidence for the name.
+
+![The same function in stock IDA and after TensorLens](docs/img/before-after.png)
+
+**The model graph**, from the object detector in the same app's APK, opened over that library. Every operator
+shows its output tensor and links to the kernel that runs it; the custom op (native code outside the stock
+runtime) is red. Hovering it shows its tensors, quantisation and kernel.
 
 ![Model graph in IDA](docs/img/graph.png)
 
 **The kernels**, recovered from the same stripped library by decoding its op resolver, which needs neither
-symbols nor strings. Kernels that run the loaded model are green and sorted first.
+symbols nor strings. After the APK is added, the six kernels its model uses (64 nodes) are green and sorted
+first; the custom ops are red.
 
 ![TFLite kernels](docs/img/kernels.png)
 
-**What a kernel looks like afterwards**: named, typed, with the evidence and the model nodes it runs.
+**A kernel once the model is added**: its comment also lists the model nodes it runs.
 
 ![A recovered kernel](docs/img/disasm.png)
 
@@ -69,7 +76,7 @@ Everything below uses a public, open-source app, so there is nothing to build an
    **TFLite kernels** window: 177 kernels (172 from the op resolver, 5 of TFLite's bundled custom ops), 472
    functions named, no symbols needed.
 4. **File > Load file > TensorLens: add models from a file, APK or AAR** and pick the APK itself. The
-   **models** window now lists the app's object detector (64 operators, one custom op). Press `Enter` on it to
+   **models** window now lists the app's object detector (64 operators, one custom op). Double-click it to
    open its graph, then double-click any operator to land in the kernel that runs it. Every operator links to
    code, including the custom op.
 
@@ -211,7 +218,7 @@ edition that loads native plugins, including IDA Free 9.5.
 | Action | Where |
 |---|---|
 | Analyse everything (find models, recover the runtime, open the windows) | **Edit > Plugins > TensorLens** or `Ctrl+Alt+M` |
-| Models found | **View > Open subviews > TensorLens: models**. `Enter` opens the graph; right-click to export the model |
+| Models found | **View > Open subviews > TensorLens: models**. Double-click a model (or `Enter`) to open its graph; right-click to export the model |
 | Kernels recovered | **View > Open subviews > TensorLens: TFLite kernels**. `Enter` jumps to `Eval` |
 | Add the models an app ships beside the library | **File > Load file > TensorLens: add models from a file, APK or AAR** |
 | Export the report | **File > Produce file > TensorLens: export report (HTML + JSON)** |

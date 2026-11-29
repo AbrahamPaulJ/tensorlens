@@ -138,7 +138,9 @@ struct plugin_ctx_t : public plugmod_t, public event_listener_t {
 
   plugin_ctx_t() {
     static const struct { const char *name, *label, *hotkey, *menu; } acts[A_COUNT] = {
-        {"tensorlens:run", "TensorLens: analyse ML models and runtime", "Ctrl+Alt+M", "Edit/Plugins/"},
+        // No hotkey here: PLUGIN.wanted_hotkey already binds Ctrl+Alt+M, and binding it twice makes IDA log
+        // "Conflicting shortcut" on every press.
+        {"tensorlens:run", "TensorLens: analyse ML models and runtime", nullptr, "Edit/Plugins/"},
         {"tensorlens:models", "TensorLens: models", nullptr, "View/Open subviews/"},
         {"tensorlens:kernels", "TensorLens: TFLite kernels", nullptr, "View/Open subviews/"},
         {"tensorlens:report", "TensorLens: export report (HTML + JSON)...", nullptr, "File/Produce file/"},
